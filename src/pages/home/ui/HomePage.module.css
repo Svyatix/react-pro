@@ -1,0 +1,26 @@
+.page {
+  min-height: 100vh;
+  padding: 64px 24px;
+}
+
+.hero {
+  margin-bottom: 32px;
+}
+
+.hero p {
+  margin: 0 0 8px;
+  color: #4f46e5;
+  font-weight: 700;
+}
+
+.hero h1 {
+  margin: 0 0 12px;
+  color: #111827;
+  font-size: clamp(32px, 7vw, 56px);
+  letter-spacing: -0.04em;
+}
+
+.hero span {
+  color: #687386;
+  font-size: 18px;
+}
