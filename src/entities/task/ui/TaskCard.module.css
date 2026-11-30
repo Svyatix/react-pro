@@ -1,0 +1,65 @@
+.card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid #dbe3ee;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgb(15 23 42 / 6%);
+}
+
+.marker {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #6366f1;
+  border-radius: 50%;
+}
+
+.card[data-completed="true"] .marker {
+  border-color: #16a34a;
+  background: #16a34a;
+}
+
+.content h3 {
+  margin: 0 0 5px;
+  color: #172033;
+  font-size: 16px;
+}
+
+.card[data-completed="true"] .content h3 {
+  color: #7b8493;
+  text-decoration: line-through;
+}
+
+
+.removeButton {
+  padding: 8px 12px;
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+  color: #b91c1c;
+  background: #fff7f7;
+  cursor: pointer;
+}
+
+.removeButton:hover {
+  border-color: #f87171;
+  background: #fee2e2;
+}
+
+.removeButton:focus-visible {
+  outline: 3px solid rgb(248 113 113 / 30%);
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .card {
+    grid-template-columns: auto 1fr;
+  }
+
+  .removeButton {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

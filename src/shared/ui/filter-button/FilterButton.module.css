@@ -1,0 +1,23 @@
+.button {
+  padding: 8px 14px;
+  border: 1px solid #d7deea;
+  border-radius: 999px;
+  color: #667085;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: #a5b4fc;
+}
+
+.button[data-active="true"] {
+  border-color: #4f46e5;
+  color: #ffffff;
+  background: #4f46e5;
+}
+
+.button:focus-visible {
+  outline: 3px solid rgb(99 102 241 / 25%);
+  outline-offset: 2px;
+}

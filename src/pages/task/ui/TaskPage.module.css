@@ -16,11 +16,17 @@
 .hero h1 {
   margin: 0 0 12px;
   color: #111827;
-  font-size: clamp(32px, 7vw, 56px);
+  font-size: clamp(36px, 7vw, 60px);
   letter-spacing: -0.04em;
 }
 
 .hero span {
   color: #687386;
   font-size: 18px;
+}
+
+@media (max-width: 520px) {
+  .page {
+    padding: 36px 16px;
+  }
 }

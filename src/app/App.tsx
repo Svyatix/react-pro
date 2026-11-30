@@ -1,8 +1,8 @@
-import { HomePage } from "pages/home";
+import { TaskPage } from "pages/task";
 import "./App.css";
 
 function App() {
-  return <HomePage />;
+  return <TaskPage />;
 }
 
 export default App;
