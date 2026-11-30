@@ -1,5 +1,4 @@
 import js from "@eslint/js";
-import tsParser from "@typescript-eslint/parser";
 import prettier from "eslint-config-prettier";
 import boundaries from "eslint-plugin-boundaries";
 import importPlugin from "eslint-plugin-import";
@@ -7,6 +6,7 @@ import jsxA11y from "eslint-plugin-jsx-a11y";
 import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
 import globals from "globals";
+import tseslint from "typescript-eslint";
 
 export default [
   {
@@ -17,7 +17,7 @@ export default [
   {
     files: ["src/**/*.{ts,tsx}"],
     languageOptions: {
-      parser: tsParser,
+      parser: tseslint.parser,
       ecmaVersion: 2020,
       sourceType: "module",
       globals: globals.browser,
@@ -30,6 +30,7 @@ export default [
       react,
       "react-hooks": reactHooks,
       "jsx-a11y": jsxA11y,
+      "@typescript-eslint": tseslint.plugin,
       import: importPlugin,
       boundaries,
     },
@@ -51,6 +52,8 @@ export default [
       ...reactHooks.configs.recommended.rules,
       ...jsxA11y.configs.recommended.rules,
       ...importPlugin.configs.recommended.rules,
+      "no-unused-vars": "off",
+      "@typescript-eslint/no-unused-vars": "error",
       "import/no-unresolved": "off",
       "react/prop-types": "off",
       "react/react-in-jsx-scope": "off",
