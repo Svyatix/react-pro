@@ -1,3 +1,4 @@
+import { memo } from "react";
 import styles from "./FilterButton.module.css";
 
 interface FilterButtonProps {
@@ -6,7 +7,11 @@ interface FilterButtonProps {
   onClick: () => void;
 }
 
-export function FilterButton({ label, isActive, onClick }: FilterButtonProps) {
+export const FilterButton = memo(function FilterButton({
+  label,
+  isActive,
+  onClick,
+}: FilterButtonProps) {
   return (
     <button
       className={styles.button}
@@ -17,4 +22,4 @@ export function FilterButton({ label, isActive, onClick }: FilterButtonProps) {
       {label}
     </button>
   );
-}
+});
