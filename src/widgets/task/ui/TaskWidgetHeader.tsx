@@ -1,6 +1,11 @@
+import { memo } from "react";
 import styles from "./TaskWidgetHeader.module.css";
 
-export function TaskWidgetHeader({ count }: { count?: number }) {
+export const TaskWidgetHeader = memo(function TaskWidgetHeader({
+  count,
+}: {
+  count?: number;
+}) {
   return (
     <div className={styles.heading}>
       <div>
@@ -9,4 +14,4 @@ export function TaskWidgetHeader({ count }: { count?: number }) {
       {count !== undefined && <span className={styles.count}>{count}</span>}
     </div>
   );
-}
+});
