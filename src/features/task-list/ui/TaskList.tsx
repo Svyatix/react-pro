@@ -1,8 +1,8 @@
-import { useMemo } from "react";
-import { TaskCard, type Task } from "entities/task";
-import { FilterButton } from "shared/ui/filter-button";
+import type { Task } from "entities/task";
 import type { Filter } from "../model/types";
-import styles from "./TaskList.module.css";
+import { TaskCards } from "./TaskCards";
+import { TaskFilters } from "./TaskFilters";
+import { TaskListEmpty } from "./TaskListEmpty";
 
 interface TaskListProps {
   tasks: Task[];
@@ -11,49 +11,19 @@ interface TaskListProps {
   onRemove: (id: Task["id"]) => void;
 }
 
-const filters: Array<{ value: Filter; label: string }> = [
-  { value: "all", label: "All" },
-  { value: "incomplete", label: "Incomplete" },
-  { value: "completed", label: "Completed" },
-];
-
 export function TaskList({
   tasks,
   filter,
   onFilterChange,
   onRemove,
 }: TaskListProps) {
-  const filterButtons = useMemo(
-    () =>
-      filters.map(({ value, label }) => ({
-        value,
-        label,
-        onClick: () => onFilterChange(value),
-      })),
-    [onFilterChange],
-  );
-
   return (
     <div>
-      <div className={styles.filters}>
-        {filterButtons.map(({ value, label, onClick }) => (
-          <FilterButton
-            key={value}
-            label={label}
-            isActive={filter === value}
-            onClick={onClick}
-          />
-        ))}
-      </div>
-
+      <TaskFilters filter={filter} onFilterChange={onFilterChange} />
       {tasks.length > 0 ? (
-        <div className={styles.list}>
-          {tasks.map((task) => (
-            <TaskCard key={task.id} task={task} onRemove={onRemove} />
-          ))}
-        </div>
+        <TaskCards tasks={tasks} onRemove={onRemove} />
       ) : (
-        <p className={styles.empty}>Нет тасок по этому фильтру</p>
+        <TaskListEmpty />
       )}
     </div>
   );
