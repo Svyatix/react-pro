@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { TaskCard, type Task } from "entities/task";
 import { FilterButton } from "shared/ui/filter-button";
 import type { Filter } from "../model/types";
@@ -22,15 +23,25 @@ export function TaskList({
   onFilterChange,
   onRemove,
 }: TaskListProps) {
+  const filterButtons = useMemo(
+    () =>
+      filters.map(({ value, label }) => ({
+        value,
+        label,
+        onClick: () => onFilterChange(value),
+      })),
+    [onFilterChange],
+  );
+
   return (
     <div>
       <div className={styles.filters}>
-        {filters.map(({ value, label }) => (
+        {filterButtons.map(({ value, label, onClick }) => (
           <FilterButton
             key={value}
             label={label}
             isActive={filter === value}
-            onClick={() => onFilterChange(value)}
+            onClick={onClick}
           />
         ))}
       </div>

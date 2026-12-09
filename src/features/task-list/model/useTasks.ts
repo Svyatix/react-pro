@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import type { Task } from "entities/task";
 import type { Filter } from "./types";
 
@@ -20,19 +20,21 @@ export function useTasks(): UseTasksResult {
   const [tasks, setTasks] = useState<Task[]>(initialTasks);
   const [filter, setFilter] = useState<Filter>("all");
 
-  let filteredTasks = tasks;
+  const filteredTasks = useMemo(() => {
+    if (filter === "incomplete") {
+      return tasks.filter((task) => !task.completed);
+    }
 
-  if (filter === "incomplete") {
-    filteredTasks = tasks.filter((task) => !task.completed);
-  }
+    if (filter === "completed") {
+      return tasks.filter((task) => task.completed);
+    }
 
-  if (filter === "completed") {
-    filteredTasks = tasks.filter((task) => task.completed);
-  }
+    return tasks;
+  }, [tasks, filter]);
 
-  const removeTask = (id: string) => {
+  const removeTask = useCallback((id: string) => {
     setTasks((currentTasks) => currentTasks.filter((task) => task.id !== id));
-  };
+  }, []);
 
   return {
     tasks: filteredTasks,
