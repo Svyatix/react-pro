@@ -1,8 +1,13 @@
 import { TaskList, useTasks } from "features/task-list";
+import { TaskLoadError } from "./TaskLoadError";
+import { TaskLoading } from "./TaskLoading";
 import styles from "./TaskWidget.module.css";
 
 export function TaskWidget() {
-  const { tasks, filter, setFilter, removeTask } = useTasks();
+  const { tasks, filter, setFilter, removeTask, isError, retry } = useTasks();
+  const isLoaded = tasks !== null;
+  const isLoading = !isLoaded && !isError;
+  const showLoadError = !isLoaded && isError;
 
   return (
     <section className={styles.widget}>
@@ -10,15 +15,19 @@ export function TaskWidget() {
         <div>
           <h2>Мои задачи</h2>
         </div>
-        <span className={styles.count}>{tasks.length}</span>
+        {isLoaded && <span className={styles.count}>{tasks.length}</span>}
       </div>
 
-      <TaskList
-        tasks={tasks}
-        filter={filter}
-        onFilterChange={setFilter}
-        onRemove={removeTask}
-      />
+      {isLoading && <TaskLoading />}
+      {showLoadError && <TaskLoadError onRetry={retry} />}
+      {isLoaded && (
+        <TaskList
+          tasks={tasks}
+          filter={filter}
+          onFilterChange={setFilter}
+          onRemove={removeTask}
+        />
+      )}
     </section>
   );
 }

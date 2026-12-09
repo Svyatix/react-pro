@@ -1,10 +1,10 @@
 import { memo } from "react";
-import type { Task } from "entities/task";
+import type { Task } from "../model/types";
 import styles from "./TaskCard.module.css";
 
 interface TaskCardProps {
   task: Task;
-  onRemove: (id: string) => void;
+  onRemove: (id: Task["id"]) => void;
 }
 
 export const TaskCard = memo(function TaskCard({

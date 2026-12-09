@@ -8,7 +8,7 @@ interface TaskListProps {
   tasks: Task[];
   filter: Filter;
   onFilterChange: (filter: Filter) => void;
-  onRemove: (id: string) => void;
+  onRemove: (id: Task["id"]) => void;
 }
 
 const filters: Array<{ value: Filter; label: string }> = [
