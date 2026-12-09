@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { TaskCard, type Task } from "entities/task";
 import styles from "./TaskCards.module.css";
 
@@ -6,7 +7,10 @@ interface TaskCardsProps {
   onRemove: (id: Task["id"]) => void;
 }
 
-export function TaskCards({ tasks, onRemove }: TaskCardsProps) {
+export const TaskCards = memo(function TaskCards({
+  tasks,
+  onRemove,
+}: TaskCardsProps) {
   return (
     <div className={styles.list}>
       {tasks.map((task) => (
@@ -14,4 +18,4 @@ export function TaskCards({ tasks, onRemove }: TaskCardsProps) {
       ))}
     </div>
   );
-}
+});

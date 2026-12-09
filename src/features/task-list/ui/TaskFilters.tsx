@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { memo, useMemo } from "react";
 import { FilterButton } from "shared/ui/filter-button";
 import type { Filter } from "../model/types";
 import styles from "./TaskFilters.module.css";
@@ -14,7 +14,10 @@ const filters: Array<{ value: Filter; label: string }> = [
   { value: "completed", label: "Completed" },
 ];
 
-export function TaskFilters({ filter, onFilterChange }: TaskFiltersProps) {
+export const TaskFilters = memo(function TaskFilters({
+  filter,
+  onFilterChange,
+}: TaskFiltersProps) {
   const filterButtons = useMemo(
     () =>
       filters.map(({ value, label }) => ({
@@ -37,4 +40,4 @@ export function TaskFilters({ filter, onFilterChange }: TaskFiltersProps) {
       ))}
     </div>
   );
-}
+});
