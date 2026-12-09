@@ -1,12 +1,16 @@
-import type { Task } from "entities/task";
+import { memo } from "react";
+import type { Task } from "../model/types";
 import styles from "./TaskCard.module.css";
 
 interface TaskCardProps {
   task: Task;
-  onRemove: (id: string) => void;
+  onRemove: (id: Task["id"]) => void;
 }
 
-export function TaskCard({ task, onRemove }: TaskCardProps) {
+export const TaskCard = memo(function TaskCard({
+  task,
+  onRemove,
+}: TaskCardProps) {
   return (
     <article className={styles.card} data-completed={task.completed}>
       <span className={styles.marker} />
@@ -22,4 +26,4 @@ export function TaskCard({ task, onRemove }: TaskCardProps) {
       </button>
     </article>
   );
-}
+});
