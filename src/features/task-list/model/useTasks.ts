@@ -2,14 +2,18 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useGetTasksQuery, type Task } from "entities/task";
 import type { Filter } from "./types";
 
-interface UseTasksResult {
-  tasks: Task[] | null;
+type TaskListState =
+  { tasks: null; isLoaded: false } | { tasks: Task[]; isLoaded: true };
+
+type UseTasksResult = TaskListState & {
   filter: Filter;
   setFilter: (filter: Filter) => void;
   removeTask: (id: number) => void;
   isError: boolean;
+  isLoading: boolean;
+  showLoadError: boolean;
   retry: () => void;
-}
+};
 
 export function useTasks(): UseTasksResult {
   const { data: remoteTasks, isError, refetch } = useGetTasksQuery();
@@ -44,12 +48,22 @@ export function useTasks(): UseTasksResult {
     );
   }, []);
 
+  const list: TaskListState =
+    filteredTasks === null
+      ? { tasks: null, isLoaded: false }
+      : { tasks: filteredTasks, isLoaded: true };
+
+  const isLoading = !list.isLoaded && !isError;
+  const showLoadError = !list.isLoaded && isError;
+
   return {
-    tasks: filteredTasks,
+    ...list,
     filter,
     setFilter,
     removeTask,
     isError,
+    isLoading,
+    showLoadError,
     retry: () => {
       void refetch();
     },

@@ -1,22 +1,24 @@
 import { TaskList, useTasks } from "features/task-list";
 import { TaskLoadError } from "./TaskLoadError";
 import { TaskLoading } from "./TaskLoading";
+import { TaskWidgetHeader } from "./TaskWidgetHeader";
 import styles from "./TaskWidget.module.css";
 
 export function TaskWidget() {
-  const { tasks, filter, setFilter, removeTask, isError, retry } = useTasks();
-  const isLoaded = tasks !== null;
-  const isLoading = !isLoaded && !isError;
-  const showLoadError = !isLoaded && isError;
+  const {
+    tasks,
+    filter,
+    setFilter,
+    removeTask,
+    isLoaded,
+    isLoading,
+    showLoadError,
+    retry,
+  } = useTasks();
 
   return (
     <section className={styles.widget}>
-      <div className={styles.heading}>
-        <div>
-          <h2>Мои задачи</h2>
-        </div>
-        {isLoaded && <span className={styles.count}>{tasks.length}</span>}
-      </div>
+      <TaskWidgetHeader count={tasks?.length} />
 
       {isLoading && <TaskLoading />}
       {showLoadError && <TaskLoadError onRetry={retry} />}
