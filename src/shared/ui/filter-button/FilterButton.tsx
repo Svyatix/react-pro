@@ -1,5 +1,5 @@
 import { memo } from "react";
-import styles from "./FilterButton.module.css";
+import styles from "../styles/FilterButton.module.css";
 
 interface FilterButtonProps {
   label: string;

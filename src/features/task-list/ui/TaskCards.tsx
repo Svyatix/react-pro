@@ -1,6 +1,6 @@
 import { memo } from "react";
 import { TaskCard, type Task } from "entities/task";
-import styles from "./TaskCards.module.css";
+import styles from "./styles/TaskCards.module.css";
 
 interface TaskCardsProps {
   tasks: Task[];

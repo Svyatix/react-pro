@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import styles from "./PageContainer.module.css";
+import styles from "../styles/PageContainer.module.css";
 
 interface PageContainerProps {
   children: ReactNode;

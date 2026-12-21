@@ -2,7 +2,7 @@ import { TaskList, useTasks } from "features/task-list";
 import { TaskLoadError } from "./TaskLoadError";
 import { TaskLoading } from "./TaskLoading";
 import { TaskWidgetHeader } from "./TaskWidgetHeader";
-import styles from "./TaskWidget.module.css";
+import styles from "./styles/TaskWidget.module.css";
 
 export function TaskWidget() {
   const {

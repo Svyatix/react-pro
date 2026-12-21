@@ -1,7 +1,7 @@
 import { memo, useMemo } from "react";
 import { FilterButton } from "shared/ui/filter-button";
 import type { Filter } from "../model/types";
-import styles from "./TaskFilters.module.css";
+import styles from "./styles/TaskFilters.module.css";
 
 interface TaskFiltersProps {
   filter: Filter;
