@@ -1,5 +1,5 @@
 import { memo } from "react";
-import styles from "./TaskWidgetHeader.module.css";
+import styles from "./styles/TaskWidgetHeader.module.css";
 
 export const TaskWidgetHeader = memo(function TaskWidgetHeader({
   count,

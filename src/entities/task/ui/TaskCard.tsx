@@ -1,6 +1,6 @@
 import { memo } from "react";
 import type { Task } from "../model/types";
-import styles from "./TaskCard.module.css";
+import styles from "./styles/TaskCard.module.css";
 
 interface TaskCardProps {
   task: Task;
