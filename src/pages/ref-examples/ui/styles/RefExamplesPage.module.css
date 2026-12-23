@@ -1,0 +1,36 @@
+.page {
+  padding: 40px clamp(16px, 4vw, 24px) 64px;
+}
+
+.page h1 {
+  margin: 0;
+  font-size: clamp(30px, 6vw, 42px);
+}
+
+.examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.example {
+  padding: clamp(20px, 4vw, 28px);
+  border: 1px solid #dbe3ee;
+  border-radius: 20px;
+  background: #f8fafc;
+  overflow-wrap: anywhere;
+}
+
+.example h2 {
+  margin: 0 0 16px;
+  font-size: 22px;
+}
+
+.example p {
+  margin-bottom: 0;
+}
+
+.example output {
+  white-space: pre-wrap;
+}

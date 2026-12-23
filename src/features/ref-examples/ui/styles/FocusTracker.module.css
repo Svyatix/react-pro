@@ -1,0 +1,8 @@
+.controls {
+  display: grid;
+  gap: 12px;
+}
+
+.controls button {
+  justify-self: start;
+}
