@@ -1,0 +1,21 @@
+.page {
+  padding: 40px clamp(16px, 4vw, 24px) 64px;
+}
+
+.panel {
+  width: min(100%, 520px);
+  padding: clamp(20px, 5vw, 36px);
+  border: 1px solid #dbe3ee;
+  border-radius: 20px;
+  background: #f8fafc;
+  overflow-wrap: anywhere;
+}
+
+.panel h1 {
+  margin: 0 0 24px;
+  font-size: clamp(30px, 6vw, 42px);
+}
+
+.panel > :last-child {
+  margin-bottom: 0;
+}

@@ -1,0 +1,13 @@
+.form {
+  display: grid;
+  gap: 16px;
+}
+
+.form button {
+  justify-self: start;
+}
+
+.error {
+  margin: 0;
+  color: #b91c1c;
+}
